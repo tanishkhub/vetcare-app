@@ -4,6 +4,7 @@
       "VITE_API_URL": "https://vetcare-api.vercel.app/api"
     }
   },
+  "outputDirectory": "dist",
   "rewrites": [
     { "source": "/(.*)", "destination": "/index.html" }
   ]
