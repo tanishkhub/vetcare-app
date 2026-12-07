@@ -1,81 +1,24 @@
-/* Resetting some default styles */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-  }
-  
-  body {
-    font-family: 'Arial', sans-serif;
-    line-height: 1.6;
-    background-color: #ecf0f1;
-    color: #2c3e50;
-  }
-  
-  a {
-    text-decoration: none;
-    color: inherit;
-  }
-  
-  ul {
-    list-style: none;
-  }
-  
-  button {
-    cursor: pointer;
-  }
-  
-  /* Container for overall site layout */
-  .container {
-    width: 100%;
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 20px;
-  }
-  
-  /* Responsive typography */
-  h1, h2, h3, h4, h5, h6 {
-    margin-bottom: 10px;
-  }
+html,
+body,
+#root {
+  height: 100%;
+}
 
-  
-  
-  h2 {
-    font-size: 1.75em;
+body {
+  margin: 0;
+}
+
+@media print {
+  body * {
+    visibility: hidden;
   }
-  
-  h3 {
-    font-size: 1.5em;
+  .invoice-print,
+  .invoice-print * {
+    visibility: visible;
   }
-  
-  /* Utility classes */
-  .text-center {
-    text-align: center;
+  .invoice-print {
+    position: absolute;
+    inset: 0;
+    padding: 24px;
   }
-  
-  .text-right {
-    text-align: right;
-  }
-  
-  .mt-20 {
-    margin-top: 20px;
-  }
-  
-  .mb-20 {
-    margin-bottom: 20px;
-  }
-  
-  /* Flexbox utility */
-  .flex {
-    display: flex;
-  }
-  
-  .flex-column {
-    flex-direction: column;
-  }
-  
-  .flex-center {
-    justify-content: center;
-    align-items: center;
-  }
-  
+}
