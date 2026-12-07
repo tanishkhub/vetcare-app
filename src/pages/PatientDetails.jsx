@@ -12,7 +12,6 @@ import {
   DialogActions,
   DialogContent,
   DialogTitle,
-  Divider,
   MenuItem,
   Table,
   TableBody,
@@ -385,114 +384,207 @@ const PatientDetails = () => {
             className="invoice-print"
             sx={{
               position: 'relative',
-              border: '1px solid',
-              borderColor: 'divider',
+              bgcolor: '#fff',
+              color: '#1f2937',
+              border: '1px solid #e2e8f0',
               borderRadius: 1,
-              p: 3,
+              overflow: 'hidden',
             }}
           >
             {allSelectedPaid && (
               <Box
                 sx={{
                   position: 'absolute',
-                  top: '45%',
+                  top: '50%',
                   left: '50%',
-                  transform: 'translate(-50%, -50%) rotate(-20deg)',
-                  border: '4px solid',
+                  transform: 'translate(-50%, -50%) rotate(-18deg)',
+                  border: '5px solid',
                   borderColor: 'success.main',
                   color: 'success.main',
-                  fontSize: 44,
+                  fontSize: 52,
                   fontWeight: 800,
-                  letterSpacing: 8,
-                  px: 4,
+                  letterSpacing: 10,
+                  px: 5,
                   py: 0.5,
                   borderRadius: 2,
-                  opacity: 0.3,
+                  opacity: 0.22,
                   pointerEvents: 'none',
+                  zIndex: 1,
                 }}
               >
                 PAID
               </Box>
             )}
-            <Box sx={{ display: 'flex', justifyContent: 'space-between', mb: 2 }}>
+
+            {/* Header band */}
+            <Box
+              sx={{
+                bgcolor: '#0f766e',
+                color: '#fff',
+                px: 3,
+                py: 2.5,
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+              }}
+            >
               <Box>
-                <Typography variant="h5">VetCare Clinic</Typography>
-                <Typography variant="body2" color="text.secondary">
-                  Veterinary Invoice
+                <Typography variant="h5" sx={{ fontWeight: 700, lineHeight: 1.1 }}>
+                  VetCare Clinic
+                </Typography>
+                <Typography variant="caption" sx={{ opacity: 0.85 }}>
+                  Veterinary Care &amp; Services
                 </Typography>
               </Box>
               <Box sx={{ textAlign: 'right' }}>
-                <Typography variant="body2"><strong>{invoiceNo}</strong></Typography>
-                <Typography variant="body2" color="text.secondary">
+                <Typography variant="h6" sx={{ fontWeight: 800, letterSpacing: 3, lineHeight: 1.1 }}>
+                  INVOICE
+                </Typography>
+                <Typography variant="body2">{invoiceNo}</Typography>
+                <Typography variant="body2" sx={{ opacity: 0.85 }}>
                   {new Date().toLocaleDateString()}
                 </Typography>
               </Box>
             </Box>
-            <Divider sx={{ mb: 2 }} />
-            <Grid container spacing={1} sx={{ mb: 2 }}>
-              <Grid size={{ xs: 6 }}>
-                <Typography variant="body2"><strong>Billed To:</strong> {patient.ownerName}</Typography>
-                <Typography variant="body2" color="text.secondary">{patient.mobileNumber}</Typography>
+
+            <Box sx={{ p: 3 }}>
+              {/* Billed-to / patient cards */}
+              <Grid container spacing={2} sx={{ mb: 3 }}>
+                <Grid size={{ xs: 6 }}>
+                  <Box sx={{ bgcolor: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: 1, p: 1.5, height: '100%' }}>
+                    <Typography variant="caption" sx={{ color: '#64748b', fontWeight: 700, letterSpacing: 1 }}>
+                      BILLED TO
+                    </Typography>
+                    <Typography variant="body2" sx={{ fontWeight: 600 }}>
+                      {patient.ownerName}
+                    </Typography>
+                    <Typography variant="body2" sx={{ color: '#64748b' }}>
+                      {patient.mobileNumber}
+                    </Typography>
+                  </Box>
+                </Grid>
+                <Grid size={{ xs: 6 }}>
+                  <Box sx={{ bgcolor: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: 1, p: 1.5, height: '100%' }}>
+                    <Typography variant="caption" sx={{ color: '#64748b', fontWeight: 700, letterSpacing: 1 }}>
+                      PATIENT
+                    </Typography>
+                    <Typography variant="body2" sx={{ fontWeight: 600 }}>
+                      {patient.patientName}
+                    </Typography>
+                    <Typography variant="body2" sx={{ color: '#64748b' }}>
+                      {patient.species} · {patient.age} yrs · {patient.sex}
+                    </Typography>
+                  </Box>
+                </Grid>
               </Grid>
-              <Grid size={{ xs: 6 }} sx={{ textAlign: 'right' }}>
-                <Typography variant="body2">
-                  <strong>Patient:</strong> {patient.patientName} ({patient.species}, {patient.age}y {patient.sex})
-                </Typography>
-              </Grid>
-            </Grid>
-            <Table size="small">
-              <TableHead>
-                <TableRow>
-                  <TableCell>#</TableCell>
-                  <TableCell>Item</TableCell>
-                  <TableCell>Date</TableCell>
-                  <TableCell align="right">Qty</TableCell>
-                  <TableCell align="right">MRP</TableCell>
-                  <TableCell align="right">Amount</TableCell>
-                </TableRow>
-              </TableHead>
-              <TableBody>
-                {selectedItems.map((d, i) => {
-                  const qty = d.quantity ?? 1;
-                  return (
-                    <TableRow key={d._id}>
-                      <TableCell>{i + 1}</TableCell>
-                      <TableCell>{d.name} ({d.brand})</TableCell>
-                      <TableCell>{formatDate(d.dateAdded)}</TableCell>
-                      <TableCell align="right">{qty}</TableCell>
-                      <TableCell align="right">₹{d.mrp}</TableCell>
-                      <TableCell align="right">₹{(d.mrp * qty).toFixed(2)}</TableCell>
-                    </TableRow>
-                  );
-                })}
-                {selectedItems.length === 0 && (
-                  <TableRow>
-                    <TableCell colSpan={6} align="center" sx={{ py: 3, color: 'text.secondary' }}>
-                      No items selected
-                    </TableCell>
+
+              {/* Itemized table */}
+              <Table
+                size="small"
+                sx={{
+                  border: '1px solid #e2e8f0',
+                  '& .MuiTableCell-root': { borderColor: '#e2e8f0' },
+                }}
+              >
+                <TableHead>
+                  <TableRow sx={{ bgcolor: '#f1f5f9' }}>
+                    <TableCell sx={{ fontWeight: 700, color: '#334155', width: 40 }}>#</TableCell>
+                    <TableCell sx={{ fontWeight: 700, color: '#334155' }}>Item</TableCell>
+                    <TableCell sx={{ fontWeight: 700, color: '#334155' }}>Date</TableCell>
+                    <TableCell align="right" sx={{ fontWeight: 700, color: '#334155' }}>Qty</TableCell>
+                    <TableCell align="right" sx={{ fontWeight: 700, color: '#334155' }}>MRP</TableCell>
+                    <TableCell align="right" sx={{ fontWeight: 700, color: '#334155' }}>Amount</TableCell>
                   </TableRow>
-                )}
-                <TableRow>
-                  <TableCell colSpan={5} align="right"><strong>Total</strong></TableCell>
-                  <TableCell align="right">
-                    <strong>₹{selectedTotal.toFixed(2)}</strong>
-                  </TableCell>
-                </TableRow>
-              </TableBody>
-            </Table>
-            {remark && (
-              <Typography variant="body2" sx={{ mt: 2 }}>
-                <strong>Remark:</strong> {remark}
-              </Typography>
-            )}
-            <Box sx={{ mt: 5, display: 'flex', justifyContent: 'flex-end' }}>
-              <Box sx={{ textAlign: 'center' }}>
-                <Typography variant="body2" sx={{ mb: 4 }}>
-                  {doctorName || '________________'}
+                </TableHead>
+                <TableBody>
+                  {selectedItems.map((d, i) => {
+                    const qty = d.quantity ?? 1;
+                    return (
+                      <TableRow key={d._id}>
+                        <TableCell sx={{ color: '#64748b' }}>{i + 1}</TableCell>
+                        <TableCell>
+                          {d.name} <span style={{ color: '#94a3b8' }}>({d.brand})</span>
+                        </TableCell>
+                        <TableCell sx={{ color: '#64748b' }}>{formatDate(d.dateAdded)}</TableCell>
+                        <TableCell align="right">{qty}</TableCell>
+                        <TableCell align="right">₹{d.mrp}</TableCell>
+                        <TableCell align="right">₹{(d.mrp * qty).toFixed(2)}</TableCell>
+                      </TableRow>
+                    );
+                  })}
+                  {selectedItems.length === 0 && (
+                    <TableRow>
+                      <TableCell colSpan={6} align="center" sx={{ py: 3, color: 'text.secondary' }}>
+                        No items selected
+                      </TableCell>
+                    </TableRow>
+                  )}
+                </TableBody>
+              </Table>
+
+              {/* Totals */}
+              <Box sx={{ display: 'flex', justifyContent: 'flex-end', mt: 2 }}>
+                <Box sx={{ width: 240 }}>
+                  <Box sx={{ display: 'flex', justifyContent: 'space-between', px: 1.5, py: 0.5 }}>
+                    <Typography variant="body2" sx={{ color: '#64748b' }}>Items</Typography>
+                    <Typography variant="body2">{selectedItems.length}</Typography>
+                  </Box>
+                  <Box
+                    sx={{
+                      display: 'flex',
+                      justifyContent: 'space-between',
+                      alignItems: 'center',
+                      bgcolor: '#0f766e',
+                      color: '#fff',
+                      px: 1.5,
+                      py: 1,
+                      borderRadius: 1,
+                    }}
+                  >
+                    <Typography variant="body2" sx={{ fontWeight: 700, letterSpacing: 1 }}>
+                      TOTAL
+                    </Typography>
+                    <Typography variant="subtitle1" sx={{ fontWeight: 800 }}>
+                      ₹{selectedTotal.toFixed(2)}
+                    </Typography>
+                  </Box>
+                </Box>
+              </Box>
+
+              {/* Remark */}
+              {remark && (
+                <Box
+                  sx={{
+                    mt: 2,
+                    p: 1.5,
+                    bgcolor: '#fffbeb',
+                    border: '1px solid #fde68a',
+                    borderRadius: 1,
+                  }}
+                >
+                  <Typography variant="caption" sx={{ color: '#92400e', fontWeight: 700, letterSpacing: 1 }}>
+                    REMARK
+                  </Typography>
+                  <Typography variant="body2">{remark}</Typography>
+                </Box>
+              )}
+
+              {/* Footer / signature */}
+              <Box sx={{ mt: 6, display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end' }}>
+                <Typography variant="caption" sx={{ color: '#94a3b8' }}>
+                  Thank you for choosing VetCare Clinic.
                 </Typography>
-                <Typography variant="caption" color="text.secondary">
-                  Doctor's Signature
-                </Typography>
+                <Box sx={{ textAlign: 'center', minWidth: 200 }}>
+                  <Typography
+                    variant="body2"
+                    sx={{ fontWeight: 600, borderBottom: '1px solid #94a3b8', pb: 0.5, mb: 0.5 }}
+                  >
+                    {doctorName || '\u00A0'}
+                  </Typography>
+                  <Typography variant="caption" sx={{ color: '#64748b' }}>
+                    Doctor's Signature
+                  </Typography>
+                </Box>
               </Box>
             </Box>
           </Box>
