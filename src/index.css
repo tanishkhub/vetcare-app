@@ -21,4 +21,8 @@ body {
     inset: 0;
     padding: 24px;
   }
+  .no-print,
+  .no-print * {
+    display: none !important;
+  }
 }
